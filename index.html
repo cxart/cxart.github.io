@@ -44,7 +44,7 @@
         const views = {
             home:  { id: 'home-content',  title: 'carter allen', subtitle: 'carterallen [at] berkeley [dot] edu', page: 'home' },
             pubs:  { id: 'pubs-content',  title: 'publications', subtitle: 'papers and working papers',          page: 'publications' },
-            tools: { id: 'tools-content', title: 'tools',        subtitle: 'a few research utilities',            page: 'tools' }
+            tools: { id: 'tools-content', title: 'tools',        subtitle: 'three research tools and a toy',      page: 'tools' }
         };
 
         function showView(name) {
@@ -78,7 +78,6 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            min-height: 100vh;
             margin: 0;
             padding: 20px;
         }
@@ -88,21 +87,16 @@
             height: 220px;
             position: relative;
             text-align: center;
-            transition: opacity 0.3s ease;
         }
 
         img {
+            display: block;
             width: 220px;
             height: 220px;
             object-fit: cover;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            transition: transform 0.3s ease, opacity 0.35s ease;
+            border-radius: 6px;
+            transition: opacity 0.35s ease;
             opacity: 0;
-        }
-
-        img:hover {
-            transform: scale(1.02);
         }
 
         #header {
@@ -146,7 +140,6 @@
         }
 
         nav {
-            margin-top: 28px;
             margin-bottom: 20px;
             text-align: center;
         }
@@ -161,8 +154,8 @@
             line-height: 1.2;
         }
 
-        #content, #pubs-inner {
-            max-width: 720px;
+        #content, #pubs-inner, #tools-content {
+            max-width: 600px;
             width: 100%;
             padding: 0 20px;
             margin: 0 auto;
@@ -196,14 +189,6 @@
             font-size: 1.3rem;
             margin: 40px 0 5px 0;
             color: #000;
-        }
-
-        #content {
-            max-width: 600px;
-        }
-
-        #pubs-inner {
-            max-width: 600px;
         }
 
         .pubs-intro {
@@ -242,99 +227,14 @@
             font-style: italic;
         }
 
-        /* Tools styles */
         #tools-content {
             display: none;
-            max-width: 800px;
-            width: 100%;
-            padding: 0 20px;
-            margin: 0 auto;
-            box-sizing: border-box;
         }
 
-        .tool-card {
-            background: #fafafa;
-            border-radius: 10px;
-            padding: 25px 30px;
-            margin: 20px 0;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            transition: box-shadow 0.2s ease;
-        }
-
-        .tool-card:hover {
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-        }
-
-        .tool-card h3 {
-            font-family: Georgia, 'Times New Roman', Times, serif;
-            font-weight: normal;
-            font-size: 1.1rem;
-            margin: 0 0 10px 0;
-            color: var(--accent-color);
-        }
-
-        .tool-card h3 a {
-            border-bottom: none;
-            color: var(--accent-color);
-        }
-
-        .tool-card h3 a:hover {
-            border-bottom: 1px solid currentColor;
-        }
-
-        .tool-card p {
-            margin: 0 0 15px 0;
-            color: #444;
-        }
-
-        .tool-card .tag {
-            display: inline-block;
-            background: #e8e8e8;
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            color: var(--secondary-text);
-            margin-right: 8px;
-        }
-
-        .tool-card .external-link {
-            font-size: 0.85rem;
-        }
-
-        /* EA Org Generator Styles */
-        .generator-container {
-            margin-top: 15px;
-        }
-
-        .generated-name {
-            font-size: 1.2rem;
-            font-family: Georgia, 'Times New Roman', Times, serif;
-            color: var(--accent-color);
-            padding: 15px;
-            background: #f5f7fa;
-            border-radius: 5px;
-            text-align: center;
-            min-height: 1.5em;
-        }
-
-        .generator-btn-inline {
-            background: var(--accent-color);
-            color: white;
-            border: none;
-            padding: 4px 12px;
-            border-radius: 4px;
-            font-family: 'Open Sans', Arial, sans-serif;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            transform: rotate(4deg);
-            display: inline-block;
-            margin-left: 5px;
-        }
-
-        .generator-btn-inline:hover {
-            opacity: 0.85;
-            transform: rotate(0deg);
+        #tools-content dd {
+            margin: 2px 0 22px;
+            color: #555;
+            font-size: 0.95rem;
         }
 
         /* For tablets & small screens */
@@ -350,8 +250,8 @@
                 font-size: 2.8rem;
             }
 
-            .tool-card {
-                padding: 20px;
+            #header-text {
+                min-width: 0;
             }
         }
 
@@ -371,8 +271,7 @@
 
             nav a,
             nav .nav-toggle {
-                margin: 0 10px;
-                font-size: 1rem;
+                margin: 0 clamp(4px, 10vw - 28px, 10px);
             }
         }
     </style>
@@ -416,14 +315,15 @@
             </p>
 
             <p>
-                I love meeting new people
+                I enjoy meeting new people
                 <!-- - reach out to me for a friend-me doc I made! -->
                 and have an autobiographical friend-me doc <a href="https://docs.google.com/document/d/1iS9VJXY_bObddxye1es7dpq8vq_EVkV9eJ1yP6n0m5w/edit?usp=sharing" target="_blank" rel="noopener noreferrer">here</a>.
             </p>
 
             <p>
                 In my free time I make
-                <a href="https://open.spotify.com/album/0rvNg0DnaLFg3Tv0dTbkPw?si=W_kEUxaGRJ-GuLasgujSlA" target="_blank" rel="noopener noreferrer">bad computer music</a>.
+                <a href="https://open.spotify.com/album/0rvNg0DnaLFg3Tv0dTbkPw?si=W_kEUxaGRJ-GuLasgujSlA" target="_blank" rel="noopener noreferrer">bad computer music</a>
+                and read <a href="https://substack.com/@carterallen" target="_blank" rel="noopener noreferrer">blog posts</a>.
             </p>
 
             <p>
@@ -531,56 +431,19 @@
 
     <!-- Tools Content -->
     <div id="tools-content">
-        <!-- Survey LLM -->
-        <div class="tool-card">
-            <h3><a href="survey-llm/index.html">Survey LLMs</a></h3>
-            <p>
-                Generate a dataset of responses from LLMs (OpenAI, Anthropic, Gemini) in response to one or more questions.
-            </p>
-            <span class="tag">LLM</span>
-            <span class="tag">Survey</span>
-            <span class="tag">Data Collection</span>
-        </div>
+        <dl>
+            <dt><a href="survey-llm/index.html">Survey LLMs</a></dt>
+            <dd>Ask several models the same questions and download their answers as a CSV.</dd>
 
-        <!-- Forecasting Questions Calculator -->
-        <div class="tool-card">
-            <h3><a href="calculator.html">How many forecasting questions should I put in my study?</a></h3>
-            <p>
-                Given a fixed budget, determine the optimal number of forecasting questions to 
-                include in a study to maximize power to detect differences between groups.
-            </p>
-            <span class="tag">Study Design</span>
-            <span class="tag">Power Analysis</span>
-        </div>
+            <dt><a href="calculator.html">Power calculator for forecasting studies</a></dt>
+            <dd>On a fixed budget, should I ask more questions or recruit more people?</dd>
 
-        <!-- ID Mediation Code -->
-        <div class="tool-card">
-            <h3><a href="https://github.com/cxart/id_mediation/blob/main/id_mediation.R" target="_blank" rel="noopener noreferrer">Mixed-Design Mediation Code</a></h3>
-            <p>
-                R code for mediation analysis that block-bootstraps/resamples by participant rather than
-                by row. Useful for mixed designs where observations are nested within participants.
-            </p>
-            <span class="tag">R</span>
-            <span class="tag">Mediation</span>
-            <span class="tag">Data Analysis</span>
-            <br><br>
-            <a href="https://github.com/cxart/id_mediation/blob/main/id_mediation.R" target="_blank" rel="noopener noreferrer" class="external-link">
-                <i class="fab fa-github"></i> View on GitHub
-            </a>
-        </div>
+            <dt><a href="https://github.com/cxart/id_mediation/blob/main/id_mediation.R" target="_blank" rel="noopener noreferrer">Mediation analysis for mixed designs</a></dt>
+            <dd>R code that keeps each person’s responses together when bootstrapping.</dd>
 
-        <!-- EA Org Name Generator -->
-        <div class="tool-card">
-            <h3>Plausible EA Org Generator</h3>
-            <p>
-                Randomly generate the name of a hypothetical effective altruism organization. <button class="generator-btn-inline" onclick="generateOne()">Generate!</button>
-            </p>
-            <span class="tag">Effective Altruism</span>
-
-            <div class="generator-container">
-                <div class="generated-name" id="generatedName"></div>
-            </div>
-        </div>
+            <dt><button type="button" class="link-button" onclick="generateOne()">Generate a plausible EA org name</button></dt>
+            <dd id="generatedName" aria-live="polite"></dd>
+        </dl>
 
         <div class="footer">
             <div class="profile-links">
