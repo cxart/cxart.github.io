@@ -44,7 +44,7 @@
         const views = {
             home:  { id: 'home-content',  title: 'carter allen', subtitle: 'carterallen [at] berkeley [dot] edu', page: 'home' },
             pubs:  { id: 'pubs-content',  title: 'publications', subtitle: 'papers and working papers',          page: 'publications' },
-            tools: { id: 'tools-content', title: 'tools',        subtitle: 'three research tools and a toy',      page: 'tools' }
+            tools: { id: 'tools-content', title: 'tools',        subtitle: 'a few research utilities',            page: 'tools' }
         };
 
         function showView(name) {
@@ -231,10 +231,43 @@
             display: none;
         }
 
-        #tools-content dd {
-            margin: 2px 0 22px;
+        .tool-card {
+            margin: 16px 0 24px;
+        }
+
+        .tool-card h3 {
+            margin: 0;
+            font: inherit;
+        }
+
+        .tool-card p {
+            margin: 2px 0 0;
             color: #555;
             font-size: 0.95rem;
+            text-wrap: pretty;
+        }
+
+        .tag, .external-link {
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .tag {
+            color: #707070;
+        }
+
+        .tag + .tag::before {
+            content: "·";
+            margin-right: 4px;
+        }
+
+        .external-link {
+            margin-left: 8px;
+        }
+
+        .generated-name {
+            margin-top: 6px;
+            font-family: Georgia, 'Times New Roman', Times, serif;
         }
 
         /* For tablets & small screens */
@@ -431,19 +464,55 @@
 
     <!-- Tools Content -->
     <div id="tools-content">
-        <dl>
-            <dt><a href="survey-llm/index.html">Survey LLMs</a></dt>
-            <dd>Ask several models the same questions and download their answers as a CSV.</dd>
+        <!-- Survey LLM -->
+        <div class="tool-card">
+            <h3><a href="survey-llm/index.html">Survey LLMs</a></h3>
+            <p>
+                Generate a dataset of responses from LLMs (OpenAI, Anthropic, Gemini) in response to one or more questions.
+            </p>
+            <span class="tag">LLM</span>
+            <span class="tag">Survey</span>
+            <span class="tag">Data Collection</span>
+        </div>
 
-            <dt><a href="calculator.html">Power calculator for forecasting studies</a></dt>
-            <dd>On a fixed budget, should I ask more questions or recruit more people?</dd>
+        <!-- Forecasting Questions Calculator -->
+        <div class="tool-card">
+            <h3><a href="calculator.html">How many forecasting questions should I put in my study?</a></h3>
+            <p>
+                Given a fixed budget, determine the optimal number of forecasting questions to
+                include in a study to maximize power to detect differences between groups.
+            </p>
+            <span class="tag">Study Design</span>
+            <span class="tag">Power Analysis</span>
+        </div>
 
-            <dt><a href="https://github.com/cxart/id_mediation/blob/main/id_mediation.R" target="_blank" rel="noopener noreferrer">Mediation analysis for mixed designs</a></dt>
-            <dd>R code that keeps each person’s responses together when bootstrapping.</dd>
+        <!-- ID Mediation Code -->
+        <div class="tool-card">
+            <h3><a href="https://github.com/cxart/id_mediation/blob/main/id_mediation.R" target="_blank" rel="noopener noreferrer">Mixed-Design Mediation Code</a></h3>
+            <p>
+                R code for mediation analysis that block-bootstraps/resamples by participant rather than
+                by row. Useful for mixed designs where observations are nested within participants.
+            </p>
+            <span class="tag">R</span>
+            <span class="tag">Mediation</span>
+            <span class="tag">Data Analysis</span>
+            <a href="https://github.com/cxart/id_mediation/blob/main/id_mediation.R" target="_blank" rel="noopener noreferrer" class="external-link">
+                <i class="fab fa-github"></i> View on GitHub
+            </a>
+        </div>
 
-            <dt><button type="button" class="link-button" onclick="generateOne()">Plausible EA Org Generator</button></dt>
-            <dd id="generatedName" aria-live="polite"></dd>
-        </dl>
+        <!-- EA Org Name Generator -->
+        <div class="tool-card">
+            <h3>Plausible EA Org Generator</h3>
+            <p>
+                Randomly generate the name of a hypothetical effective altruism organization. <button type="button" class="link-button" onclick="generateOne()">Generate!</button>
+            </p>
+            <span class="tag">Effective Altruism</span>
+
+            <div class="generator-container">
+                <div class="generated-name" id="generatedName" aria-live="polite"></div>
+            </div>
+        </div>
 
         <div class="footer">
             <div class="profile-links">
